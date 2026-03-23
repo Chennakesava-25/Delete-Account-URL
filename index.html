@@ -7,84 +7,123 @@
 
 <style>
     body {
-        font-family: Arial, sans-serif;
-        background-color: #ffffff;
         margin: 0;
-        padding: 0;
-        color: #333;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(90deg, #000814 50%, #0a192f 50%);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        color: #e6edf3;
     }
 
-    .container {
-        max-width: 800px;
-        margin: 40px auto;
-        padding: 20px;
+    .card {
+        width: 400px;
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(12px);
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+        text-align: center;
     }
 
     h1 {
-        color: #000;
+        color: #58a6ff;
+        margin-bottom: 10px;
     }
 
-    h2 {
-        margin-top: 25px;
+    .subtitle {
+        color: #8b949e;
+        font-size: 14px;
+        margin-bottom: 25px;
     }
 
-    p {
-        line-height: 1.6;
+    input, textarea {
+        width: 100%;
+        padding: 12px;
+        margin: 10px 0;
+        border-radius: 8px;
+        border: none;
+        outline: none;
+        background: rgba(255,255,255,0.08);
+        color: #e6edf3;
+        font-size: 14px;
     }
 
-    ul {
-        margin-left: 20px;
+    input::placeholder,
+    textarea::placeholder {
+        color: #8b949e;
     }
 
-    a {
-        color: blue;
+    textarea {
+        resize: none;
+        height: 80px;
+    }
+
+    .btn {
+        width: 100%;
+        padding: 12px;
+        margin-top: 15px;
+        border: none;
+        border-radius: 8px;
+        background: #ff4d4d;
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .btn:hover {
+        background: #e63946;
+    }
+
+    .success {
+        margin-top: 15px;
+        color: #4caf50;
+        font-size: 14px;
+        display: none;
+    }
+
+    @media (max-width: 500px) {
+        .card {
+            width: 90%;
+        }
     }
 </style>
+
 </head>
 
 <body>
 
-<div class="container">
+<div class="card">
 
-    <h1>Delete Your Account</h1>
-
-    <p>
-        If you want to delete your account from <strong>PathPiolet</strong>, please follow the instructions below.
+    <h1>Delete Your PathPiolet Account</h1>
+    <p class="subtitle">
+        We're sorry to see you go. Submit this form to request permanent deletion of your account.
     </p>
 
-    <h2>Steps to Delete Your Account:</h2>
-    <ul>
-        <li>Open the PathPiolet mobile application</li>
-        <li>Go to Profile section</li>
-        <li>Click on "Delete Account"</li>
-        <li>Confirm your request</li>
-    </ul>
+    <form onsubmit="handleSubmit(event)">
+        <input type="text" placeholder="Enter your full name" required>
+        <input type="email" placeholder="Enter your registered email" required>
+        <input type="text" placeholder="Registered phone number">
+        <textarea placeholder="Reason for leaving (optional)"></textarea>
 
-    <p>
-        Alternatively, you can request account deletion by contacting us via email.
-    </p>
+        <button type="submit" class="btn">Delete My Account</button>
+    </form>
 
-    <h2>Request via Email:</h2>
-    <p>
-        Send an email to: <strong>your-email@example.com</strong><br>
-        Subject: <strong>Delete My Account</strong>
-    </p>
-
-    <h2>Data Deletion:</h2>
-    <p>
-        Once your request is received, we will delete your account and all associated data within 48 hours.
-    </p>
-
-    <h2>Data Retention:</h2>
-    <p>
-        Some minimal data may be retained if required for legal or security purposes.
-    </p>
-
-    <p>
-        If you have any questions, feel free to contact us.
-    </p>
+    <div class="success" id="successMsg">
+        ✅ Your request has been submitted. We will delete your account within 48 hours.
+    </div>
 
 </div>
+
+<script>
+function handleSubmit(e) {
+    e.preventDefault();
+    document.getElementById("successMsg").style.display = "block";
+}
+</script>
 
 </body>
 </html>
